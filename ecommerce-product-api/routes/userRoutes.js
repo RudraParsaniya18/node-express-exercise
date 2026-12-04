@@ -12,3 +12,12 @@ router.post("/register", registerUser);
 router.post("/login", loginUser);
 
 module.exports = router;
+
+const protect = require("../middleware/authMiddleware");
+
+router.get("/profile", protect, (req, res) => {
+    res.status(200).json({
+        message: "User are authorized",
+        user: req.user
+    });
+});
