@@ -1,24 +1,33 @@
-const express = require("express");
-const app = express();
-const PORT = 3000;
 
+require("dotenv").config();
+
+const express = require("express");
+const connectDB = require("./config/db");
+
+const userRoutes = require("./routes/userRoutes");
+
+const app = express();
+
+const PORT = process.env.PORT || 3000;
+
+// Middleware
 app.use(express.json());
 
+// User routes
+app.use("/api/users", userRoutes);
 
-app.get("/",(req,res) => {
-    res.send("E-commerce API is running")
+// Test route
+app.get("/", (req, res) => {
+    res.send("E-Commerce API is running");
 });
 
-app.post("/users", (req, res) => {
-    const userData = req.body;
+// Start server
+const startServer = async () => {
+    await connectDB();
 
-    res.json({
-        message: "User created successfullyy",   
-        user: userData
-    }); 
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+    });
+};
 
-});
-
-app.listen(PORT, () => {
-    console.log(`server running on port ${PORT}`);
-})
+startServer();
