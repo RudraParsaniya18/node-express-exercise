@@ -1,3 +1,4 @@
+
 const jwt = require("jsonwebtoken");
 
 const protect = (req, res, next) => {
@@ -5,24 +6,28 @@ const protect = (req, res, next) => {
     try {
 
         // Get token from request headers
-        const token = req.headers.authorization;
+        const authHeader = req.headers.authorization;
 
-        if (!token) {
+        if (!authHeader || !authHeader.startsWith("Bearer ")) {
             return res.status(401).json({
                 message: "Access denied. No token provided"
             });
         }
 
+        // Extract token from Bearer header
+        const token = authHeader.split(" ")[1];
+
         // Verify token
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-        // Store user information in request
+        // Store user information
         req.user = decoded;
 
-        // Move to next middleware or controller
         next();
 
     } catch (error) {
+
+        console.log("JWT Error:", error.message);
 
         res.status(401).json({
             message: "Invalid or expired token"
