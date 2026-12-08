@@ -15,7 +15,8 @@ const createProduct = async (req, res) => {
             category
         });
 
-        await newProduct.save();
+        await newProduct.save();￼
+
 
         res.status(201).json({
             message: "Product created successfully",
